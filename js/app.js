@@ -390,6 +390,17 @@ function handleSpin() {
     });
   }
 
+  // ---- Intro spin (decorativo al iniciar) ----
+  function doIntroSpin() {
+    if (state.hasWonToday || state.spinsToday <= 0) return;
+    spinBtn.disabled = true;
+    var idx = Math.floor(Math.random() * PRIZES.length);
+    wheel.spin(idx, function () {
+      spinBtn.disabled = false;
+      updateSpinsUI();
+    });
+  }
+
   // ---- Eventos ----
   spinBtn.addEventListener('click', handleSpin);
   copyBtn.addEventListener('click', handleCopy);
@@ -404,6 +415,9 @@ function handleSpin() {
   loadState();
   updateScoresUI();
   updateSpinsUI();
+
+  // Intro spin después de 600ms para que todo cargue
+  setTimeout(doIntroSpin, 600);
 
   console.log('✨ MG Ruleta Multi-Score lista');
   console.log('🏆 Premios:', LABELS);
