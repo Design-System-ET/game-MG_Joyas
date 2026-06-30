@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Ruleta MG Joyas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="header-logo">MG Joyas</h1>
+      <p class="header-subtitle">Ruleta de la Suerte</p>
+    </header>
+
+    <!-- Línea divisoria dorada -->
+    <div class="divider-gold"></div>
+
+    <main class="main">
+      <!-- Game Area: wheel + sidebar -->
+      <div class="game-area">
+
+        <div class="wheel-section">
+          <div class="wheel-container">
+            <div class="pointer-container">
+              <div class="pointer"></div>
+            </div>
+            <canvas id="wheelCanvas"></canvas>
+          </div>
+        </div>
+
+        <!-- Sidebar: 4 prize scores -->
+        <aside class="scores-sidebar" id="scoresSidebar">
+          <h3 class="sidebar-title">Tus Premios</h3>
+          <div class="sidebar-tracks" id="sidebarTracks"></div>
+        </aside>
+
+      </div>
+
+      <!-- Línea divisoria dorada -->
+      <div class="divider-gold"></div>
+
+      <!-- Controls: below game area, centered -->
+      <div class="controls-section">
+        <div class="spins-display">
+          <span class="spins-label">Giros</span>
+<div class="spins-dots" id="spinsDots">
+              <span class="dot active"></span>
+              <span class="dot active"></span>
+              <span class="dot active"></span>
+              <span class="dot active"></span>
+              <span class="dot active"></span>
+            </div>
+        </div>
+
+        <button id="spinBtn" class="btn-spin">
+          <span class="btn-spin-text">GIRAR</span>
+        </button>
+
+        <div id="noSpinsMessage" class="no-spins hidden">
+          <span class="no-spins-icon">⏰</span>
+          <p class="no-spins-text">Sin giros por hoy</p>
+          <p class="no-spins-sub">Vuelve mañana</p>
+        </div>
+      </div>
+
+      <!-- Point toast -->
+      <div id="pointToast" class="point-toast hidden">+1</div>
+    </main>
+
+    <footer class="footer">
+      <p class="footer-text">MG Joyas · Plata 925 · @mg_joyas</p>
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <div id="prizeModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content modal-coupon">
+      <div class="modal-graphic" id="modalGraphic">🎉</div>
+      <h2 class="modal-title" id="modalTitle">¡Ganaste!</h2>
+      <div class="modal-ribbon"></div>
+      <p class="modal-description" id="modalDescription">Llegaste a 100 puntos</p>
+      <div class="modal-prize-detail" id="modalPrizeDetail">
+        <span class="modal-prize-label" id="modalPrizeLabel">20% OFF</span>
+        <p class="modal-prize-desc" id="modalPrizeDesc">Descuento en tu compra</p>
+      </div>
+      <div class="modal-code-section hidden" id="modalCodeSection">
+        <p class="modal-code-label">Tu código de descuento</p>
+        <div class="modal-code-box">
+          <span id="modalCode">MGJOYAS</span>
+          <button id="copyBtn" class="btn-copy">📋</button>
+        </div>
+      </div>
+      <p class="modal-coupon-instruction">
+        📸 Toma una captura de este cupón y <strong>envíaselo a tu vendedora</strong> de MG Joyas para reclamarlo.
+      </p>
+      <div class="modal-actions">
+        <button id="closeBtn" class="btn-close">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confetti -->
+  <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+  <script src="js/prizes.js"></script>
+  <script src="js/wheel.js"></script>
+  <script src="js/sounds.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
